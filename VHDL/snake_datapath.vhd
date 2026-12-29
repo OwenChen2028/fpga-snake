@@ -108,7 +108,7 @@ end process;
 
 check_fruit : process(head_pos, fruit_pos)
 begin
-    if head_pos(7 downto 0) = fruit_pos then -- head on fruit
+    if head_pos = ('0' & fruit_pos) then -- compare full head position, including wall overflow
         grow_sig <= '1';
     else
         grow_sig <= '0';
